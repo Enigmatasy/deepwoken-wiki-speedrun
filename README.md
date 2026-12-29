@@ -14,7 +14,7 @@ The game's "About and fork" link is near the top of `index.html`. Point it at yo
 
 ## How it plays
 
-- **Surprise Me** (or **I'm Feeling Lucky Today**, a coin flip each time the page loads) picks a random race of two to four clicks. **Daily** is the same race for everyone, with passages on or off, and changes at midnight UTC.
+- **Surprise Me** (or **I'm Feeling Lucky Today**, a coin flip each time the page loads) picks a random race of two to four clicks. **Daily** is the same race for everyone, in either mode, and changes at midnight UTC.
 - The clock stops while an article loads, so a slow connection doesn't cost you time.
 - Going back counts as a click. The browser's Back button does the same as the game's.
 - Navigation boxes (the link tables at the bottom of articles) are hidden unless you allow them.
@@ -22,14 +22,14 @@ The game's "About and fork" link is near the top of `index.html`. Point it at yo
 
 ## Extra links
 
-The **Secret passages** switch adds links that are not on the wiki. They are coral with a dotted underline.
+Click the medallion to switch between **Pathfinder** and **Vow of Iron**. Pathfinder adds links that are not on the wiki. They are amber with a dotted underline.
 
-- **On** (the default): every playable article can reach every other, so **Start at** and **Reach** are search boxes and you can type in any two.
-- **Off**: only the wiki's own links count. The boxes just show the race, and the game picks ones with a known route.
+- **Pathfinder** (the default): every playable article can reach every other, so **Start at** and **Reach** are search boxes and you can type in any two.
+- **Vow of Iron**: only the wiki's own links count. The boxes just show the race, and the game picks ones with a known route.
 
 The added links are:
 
-- **Secret passages**, four to six under each article's title. On their own they connect all 2,500 playable articles, so a race can be finished even if someone edits a link out of the wiki.
+- **Pathfinder links**, four to six under each article's title. On their own they connect all 2,500 playable articles, so a race can be finished even if someone edits a link out of the wiki.
 - **Mentions**: the first time an article names another article without linking it, the game links it.
 
 ## Files
@@ -37,7 +37,8 @@ The added links are:
 | File | What it does |
 | --- | --- |
 | `index.html`, `style.css`, `game.js` | The game |
-| `data/graph.js` | Article names, which articles link to which, and the secret passages (`extra`) |
+| `scene.js` | The mist, the trident, the chains and the medallion. It pauses during races and whenever another window is in front |
+| `data/graph.js` | Article names, which articles link to which, and the Pathfinder links (`extra`) |
 | `favicon.svg` | Browser tab icon |
 
 `data/graph.js` has the wiki's own links for only 868 of its 2,559 articles, as of 27 December 2026, because the wiki's bot protection stopped the download there. So the "shortest known route" may not be the true shortest. Articles themselves are always loaded live.

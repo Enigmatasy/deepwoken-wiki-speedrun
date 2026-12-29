@@ -16,9 +16,9 @@ const DULL = /\/|^\?\?\?|^(Administrators|Editing|Staff|Sandbox|Test)\b|\b(Wiki|
 const all = G.titles.map((_, i) => i).filter(i => !DULL.test(G.titles[i]));
 const goals = all.filter(i => incoming[i] >= 2);
 
-// G.extra holds the game's own links ("secret passages"). On their own they connect every
+// G.extra holds the game's own links, used in Pathfinder mode (`pass`). On their own they connect every
 // article to every other, so a race can be finished whatever happens on the wiki.
-// rules: { nav: navigation boxes allowed, pass: secret passages on }
+// rules: { nav: navigation boxes allowed, pass: Pathfinder on, otherwise Vow of Iron }
 const linksOf = (i, rules) => (G.links[i] || []).concat(rules.pass ? G.extra[i] : [], rules.nav ? G.nav[i] : []);
 
 function explore(from, rules) {
@@ -228,7 +228,10 @@ function drawPassages(...titles) { // the first title we have a map entry for
 /* ---------- Race ---------- */
 
 let race = null;
-const showOnly = id => ['lobby', 'race', 'result'].forEach(s => { $(s).hidden = s !== id; });
+const showOnly = id => {
+  ['lobby', 'race', 'result'].forEach(s => { $(s).hidden = s !== id; });
+  Scene.screen(id);
+};
 
 const clock = {
   total: 0, since: null,
@@ -397,7 +400,7 @@ function finish(won) {
   $('r-path').replaceChildren(...race.path.map((p, i) =>
     knot(p.title, i ? fmt(p.ms) + (p.back ? ', went back' : '') : '', won && i === race.path.length - 1)));
   $('r-ideal-box').hidden = !ideal;
-  if (ideal) $('r-ideal').replaceChildren(...ideal.map((t, i) => knot(t, i && isPassage(ideal[i - 1], t, race.rules) ? 'secret passage' : '', i === ideal.length - 1)));
+  if (ideal) $('r-ideal').replaceChildren(...ideal.map((t, i) => knot(t, i && isPassage(ideal[i - 1], t, race.rules) ? 'Pathfinder link' : '', i === ideal.length - 1)));
 
   race.won = won;
   showOnly('result');
@@ -481,6 +484,9 @@ function setRace(from, to, rules) {
 // With them off only pairs with a known route are offered, and the boxes just show them.
 function drawRace() {
   const rules = lobbyRules();
+  $('mode-name').textContent = rules.pass ? 'Pathfinder' : 'Vow of Iron';
+  $('mode-note').textContent = rules.pass ? 'Extra links connect every article. Type in any two.' : "Only the wiki's own links. Your race is picked for you.";
+  Scene.mode(!rules.pass);
   ['from', 'to'].forEach((id, i) => {
     $(id).value = $(`${id}-show`).textContent = pair[i];
     $(`${id}-box`).hidden = !rules.pass;
@@ -687,4 +693,6 @@ addEventListener('hashchange', () => { if (!race) readChallenge(); });
 
 drawLog();
 if (!readChallenge()) choose('surprise');
+Scene.screen('lobby');
+Scene.start();
 })();
