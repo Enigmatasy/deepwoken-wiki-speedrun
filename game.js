@@ -517,30 +517,8 @@ function choose(name) {
   setRace(...pickRace({ nav: false, pass: false }, seeded(day)));
 }
 
-// The random button: one of two names per visit, letters hopping one at a time
-// while a single rainbow slides across all of them.
-function dressSurprise() {
-  const button = $('surprise'), text = Math.random() < 0.5 ? 'Surprise Me' : "I'm Feeling Lucky Today";
-  button.setAttribute('aria-label', text);
-  const letters = [...text].map(c => {
-    const s = document.createElement('span');
-    s.ariaHidden = 'true';
-    s.textContent = c;
-    return s;
-  });
-  button.replaceChildren(...letters);
-  const align = () => letters.forEach(s => s.style.setProperty('--x', `${-s.offsetLeft}px`));
-  align();
-  document.fonts?.ready.then(align);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const hop = 170, visible = letters.filter(s => s.textContent !== ' '), n = visible.length;
-  visible.forEach((s, i) => s.animate([
-    { transform: 'none', offset: 0, easing: 'cubic-bezier(.2,.7,.4,1)' },
-    { transform: 'translateY(-11px)', offset: 0.5 / n, easing: 'cubic-bezier(.6,0,.8,.3)' },
-    { transform: 'none', offset: 1 / n },
-    { transform: 'none', offset: 1 },
-  ], { duration: hop * n, delay: hop * i, iterations: Infinity }));
-}
+// The random button goes by one of two names, a coin flip per visit.
+$('surprise').textContent = Math.random() < 0.5 ? 'Surprise Me' : "I'm Feeling Lucky Today";
 
 function toLobby() {
   race = null;
@@ -633,7 +611,6 @@ function readChallenge() {
 
 /* ---------- Wiring ---------- */
 
-dressSurprise();
 document.querySelectorAll('[data-level]').forEach(b => { b.onclick = () => choose(b.dataset.level); });
 $('nav').onchange = $('pass').onchange = rulesChanged;
 combo(0, $('from'), $('from-list'));

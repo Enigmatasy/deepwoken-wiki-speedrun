@@ -9,21 +9,26 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://static.wikia.nocookie.net https://images.wikia.com; connect-src https://deepwoken.fandom.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#02231a">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@500;600&family=Underdog&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
 <canvas id="fog" aria-hidden="true"></canvas>
+<!-- Turns the white-on-black logo into see-through lettering in the page's own colours. -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <filter id="ink-path" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .68 0 0 0 0 .83 0 0 0 0 .78 1 0 0 0 0"/></filter>
+  <filter id="ink-iron" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .89 0 0 0 0 .93 0 0 0 0 .94 1 0 0 0 0"/></filter>
+</svg>
 
 <main id="lobby">
   <canvas id="chains" aria-hidden="true"></canvas>
   <a class="repo" href="https://github.com/Enigmatasy/deepwoken-wiki-speedrun" target="_blank" rel="noopener">About and fork</a>
 
   <header>
-    <h1>Deepwoken Wiki Speedrun</h1>
+    <h1><img class="logo" src="https://static.wikia.nocookie.net/project-deepwoken/images/0/0b/Deepwoken_Logo.png/revision/latest" width="3500" height="1000" alt="Deepwoken"> <span>Wiki Speedrun</span></h1>
   </header>
 
   <form id="setup" autocomplete="off">
@@ -145,7 +150,7 @@
 
 <noscript><p>This game needs JavaScript.</p></noscript>
 <script src="data/graph.js"></script>
-<script src="scene.js?v=3"></script>
-<script src="game.js?v=3"></script>
+<script src="scene.js?v=4"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>

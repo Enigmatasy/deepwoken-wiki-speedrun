@@ -251,7 +251,7 @@ function anchors(ironOnes) {
 function stepCoin(dt) {
   if (coin.drag) {
     const tx = mouse.tx - coin.gx, ty = mouse.ty + scrollY - coin.gy;
-    const reach = 190, dx = tx - coin.hx, dy = ty - coin.hy, l = Math.hypot(dx, dy) || 1, k = reach * (1 - Math.exp(-l / reach)) / l;
+    const reach = 95, dx = tx - coin.hx, dy = ty - coin.hy, l = Math.hypot(dx, dy) || 1, k = reach * (1 - Math.exp(-l / reach)) / l;
     const nx = coin.hx + dx * k, ny = coin.hy + dy * k;
     coin.vx = (nx - coin.x) / dt * 0.4; coin.vy = (ny - coin.y) / dt * 0.4;
     coin.x = nx; coin.y = ny;
@@ -275,7 +275,7 @@ function stepChains(dt) {
       p.x += vx; p.y += vy + 1500 * dt * dt;
       if (push && !coin.drag && mouse.seen) {
         const dx = p.x - mouse.x, dy = p.y - my, d = dx * dx + dy * dy;
-        if (d < 1500) { p.x += clamp(mouse.vx * 0.0016, -3, 3); p.y += clamp(mouse.vy * 0.0016, -3, 3); }
+        if (d < 1500) { p.x += clamp(mouse.vx * 0.0008, -1.5, 1.5); p.y += clamp(mouse.vy * 0.0008, -1.5, 1.5); }
       }
     }
     const ang = Math.atan2(c.ay - coin.y, c.ax - coin.x), rim = coin.r * 0.94;
@@ -346,9 +346,9 @@ function mode(on) {
   }
   hit = 0;
   shake(on ? 17 : 12);
-  coin.vy += on ? 900 : -620;
-  coin.vx += (Math.random() < 0.5 ? -1 : 1) * 360;
-  for (const c of chains) for (const p of c.pts) { p.px -= (Math.random() - 0.5) * 9; p.py -= (Math.random() - 0.5) * 9; }
+  coin.vy += on ? 450 : -310;
+  coin.vx += (Math.random() < 0.5 ? -1 : 1) * 180;
+  for (const c of chains) for (const p of c.pts) { p.px -= (Math.random() - 0.5) * 4.5; p.py -= (Math.random() - 0.5) * 4.5; }
   if (on) chains.push(...anchors(true).map(a => chain(...a, true)));
   else for (const c of chains) if (c.extra) c.loose = true;
   const colors = on ? ['#ffffff', '#cfdcdf', '#9fb2b7'] : ['#ffe3a3', '#e3a53c', '#fff6df'];
