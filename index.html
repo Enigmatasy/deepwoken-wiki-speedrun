@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepwoken Wiki Speedrun</title>
+<meta name="description" content="Race from one Deepwoken Wiki article to another using only the links on the page.">
+<!-- Wiki images are refused when another site's address is sent along, so send none. -->
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://static.wikia.nocookie.net https://images.wikia.com; connect-src https://deepwoken.fandom.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b2a2c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IM+Fell+DW+Pica:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="lobby">
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="isles" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice">
+      <path fill="#8fada3" d="M0 120V92l70-22 48 10 60-46 34 8 40 38 90 18 120 8 160-4 90-20 44-34 26 4 30 30 80 22 210 6 110-14 60-40 22-32 26 6 18 44 72 26 70 12v14z"/>
+      <path fill="#6d9189" d="M0 120v-10l120-14 80-24 40 16 110 20h330l70-12 40-26 34 22 90 16h250l60-16 50-30 30 28 136 26v4z"/>
+    </svg>
+    <div class="shafts"></div>
+    <svg class="beast" viewBox="0 0 900 420">
+      <path fill="#0b2f31" d="M20 250C90 130 260 70 430 92c120 16 190 74 280 70 60-3 96-40 150-62-14 52-20 86 20 142-60-24-104-30-160-10-110 40-200 108-350 104-90-2-150-34-206-32-40 2-66 20-104 22 14-16 22-26 24-40-24-6-46-14-64-36z"/>
+      <path fill="#0b2f31" d="M360 100c10-50 50-84 104-92-18 34-14 64 8 98zM300 326c-6 44-40 74-92 86 24-30 30-58 26-92z"/>
+      <path fill="#08262a" d="M20 250c60 8 130 2 190 16-46 14-90 20-126 20-24-6-46-14-64-36z"/>
+      <circle cx="146" cy="206" r="9" fill="#ff6a4d"/>
+      <path fill="none" stroke="#134548" stroke-width="5" stroke-linecap="round" d="M250 170c18 30 18 70 0 100M284 160c22 38 22 84 0 122M318 154c24 42 24 94 0 134"/>
+    </svg>
+    <svg class="ruins" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+      <path fill="#0a2527" d="M0 260v-70l90-30 120 26 60-20V84l22-34 22 34v90l120 20 200-30 160 34 170-20 60-90h20v-40l26-18 26 18v40h20l40 96 130 14V96l16-26 16 26v104l122-16v76z"/>
+      <path fill="#061a1c" d="M0 260v-26l220-22 260 26 330-20 300 24 330-30v48z"/>
+    </svg>
+    <div class="line"></div>
+    <svg class="boat" viewBox="0 0 260 250">
+      <path fill="#4a2f26" d="M126 20h7v182h-7z"/>
+      <path fill="#efe6d0" d="M136 26c52 34 76 84 80 140-28-12-52-14-80-8z"/>
+      <path fill="#cfc4a6" d="M136 26c20 40 26 86 22 130-8 0-14 0-22 2z"/>
+      <path fill="#ff6a4d" d="M122 44C88 78 62 116 50 160c26-8 48-8 72-4z"/>
+      <path fill="#cf4a33" d="M122 44c-14 36-18 76-14 110l14 2z"/>
+      <path fill="#cf4a33" d="M133 18l34 8-34 10z"/>
+      <path fill="#6b4334" d="M18 184c70 14 152 14 226-4-10 34-30 54-52 62H66c-24-10-40-30-48-58z"/>
+      <path fill="#4a2f26" d="M30 212c60 12 134 12 196-2-10 16-22 26-34 32H66c-16-6-28-18-36-30z"/>
+    </svg>
+    <div class="waves"></div>
+  </div>
+
+  <header>
+    <h1>Deepwoken Wiki Speedrun</h1>
+    <p>Start on one article, reach another, and use nothing but the links on the page.</p>
+  </header>
+
+  <form id="setup" autocomplete="off">
+    <p id="challenge" class="challenge" hidden></p>
+
+    <div class="pair">
+      <div>
+        <label for="from">Start at</label>
+        <output id="from-show" hidden></output>
+        <span id="from-box" class="combo">
+          <input id="from" role="combobox" aria-expanded="false" aria-controls="from-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search articles">
+          <ul id="from-list" role="listbox" hidden></ul>
+        </span>
+      </div>
+      <div>
+        <label for="to">Reach</label>
+        <output id="to-show" hidden></output>
+        <span id="to-box" class="combo">
+          <input id="to" role="combobox" aria-expanded="false" aria-controls="to-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search articles">
+          <ul id="to-list" role="listbox" hidden></ul>
+        </span>
+      </div>
+    </div>
+
+    <div class="route">
+      <span id="route" role="status"></span>
+      <button type="button" id="peek-lobby" class="quiet">What am I looking for?</button>
+    </div>
+
+    <div class="levels" role="group" aria-label="Pick a race">
+      <button type="button" id="surprise" data-level="surprise"></button>
+      <button type="button" data-level="daily">Daily</button>
+    </div>
+
+    <div class="rules">
+      <label><input type="checkbox" id="pass" class="switch" role="switch" checked><span>Secret passages<small>Extra links added by the game. Turn on to type in any two articles.</small></span></label>
+      <label><input type="checkbox" id="nav"><span>Allow navigation boxes<small>The link tables at the bottom of articles. Much easier with them on.</small></span></label>
+      <label><input type="checkbox" id="find" checked><span>Block find in page<small>Turns off Ctrl+F during the race.</small></span></label>
+    </div>
+
+    <button type="submit" id="go" class="go">Start race</button>
+  </form>
+
+  <section id="log" hidden>
+    <h2>Your logbook</h2>
+    <ol id="runs"></ol>
+    <button type="button" id="clear" class="quiet">Clear logbook</button>
+  </section>
+
+  <footer>
+    <p>Articles are loaded live from the <a href="https://deepwoken.fandom.com/" target="_blank" rel="noopener">Deepwoken Wiki</a> and are available under <a href="https://www.fandom.com/licensing" target="_blank" rel="noopener">CC BY-SA</a>. With secret passages on, the game adds links of its own, marked with a dotted underline. This is a fan project, not affiliated with Fandom or the makers of Deepwoken.</p>
+  </footer>
+</main>
+
+<div id="race" hidden>
+  <div class="hud">
+    <div class="goal"><span>Reach</span><button type="button" id="peek" title="What is it?"></button></div>
+    <div class="stat"><span>Time</span><b id="time">0:00.0</b></div>
+    <div class="stat"><span>Clicks</span><b id="clicks">0</b></div>
+    <div class="acts">
+      <button type="button" id="back">Back</button>
+      <button type="button" id="quit">Give up</button>
+    </div>
+    <ol id="trail" class="trail" aria-label="Your route so far"></ol>
+  </div>
+  <article id="page" tabindex="-1">
+    <h1 id="title"></h1>
+    <nav id="passage-bar" class="passages" aria-label="Secret passages"><b>Secret passages</b><ul id="passages"></ul></nav>
+    <div id="content" class="theme-fandomdesktop-dark"></div>
+    <p class="source"><a id="source" target="_blank" rel="noopener">Source and authors on the Deepwoken Wiki</a>, CC BY-SA. Opening it doesn't count as a click. <span id="added">Secret passages and links with a dotted underline were added by this game and are not on the wiki.</span></p>
+  </article>
+  <div id="loading" role="status" hidden><p>Loading article. The clock is stopped.</p></div>
+  <div id="failed" role="alert" hidden>
+    <p id="why"></p>
+    <button type="button" id="retry" class="go">Try again</button>
+    <button type="button" id="stay" class="quiet">Stay here</button>
+  </div>
+</div>
+
+<main id="result" hidden>
+  <h1 id="verdict" tabindex="-1"></h1>
+  <p id="note"></p>
+  <dl class="score">
+    <div><dt>Time</dt><dd id="r-time"></dd></div>
+    <div><dt>Clicks</dt><dd id="r-clicks"></dd></div>
+    <div><dt>Shortest known</dt><dd id="r-best"></dd></div>
+  </dl>
+  <div class="ropes">
+    <section><h2>Your route</h2><ol id="r-path" class="rope"></ol></section>
+    <section id="r-ideal-box"><h2>Shortest known route</h2><ol id="r-ideal" class="rope"></ol></section>
+  </div>
+  <div class="next">
+    <button type="button" id="again" class="go">Race this again</button>
+    <button type="button" id="new" class="plain">New race</button>
+    <button type="button" id="share" class="plain">Copy challenge link</button>
+  </div>
+</main>
+
+<dialog id="about" aria-labelledby="about-title">
+  <img id="about-img" alt="" hidden>
+  <h2 id="about-title"></h2>
+  <p id="about-text"></p>
+  <form method="dialog"><button class="plain">Close</button></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<noscript><p>This game needs JavaScript.</p></noscript>
+<script src="data/graph.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
