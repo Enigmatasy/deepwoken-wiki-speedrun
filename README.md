@@ -2,12 +2,15 @@
 
 Race from one [Deepwoken Wiki](https://deepwoken.fandom.com/) article to another using only the links on the page. It's a static site, so there is nothing to build or install.
 
-## Host it on GitHub Pages
+## [Play the game](https://enigmatasy.github.io/deepwoken-wiki-speedrun/)
 
-1. On GitHub, create a new **public** repository.
-2. Choose **uploading an existing file** and drag in everything from this folder, keeping `graph.js` inside the `data` folder. Commit.
-3. Open **Settings > Pages**. Under **Branch**, pick `main` and `/ (root)`, then **Save**.
-4. After a minute or two the game is live at `https://<your-name>.github.io/<repository>/`.
+## Make your own version
+
+1. Click **Fork** at the top of this page.
+2. In your fork, open **Settings > Pages**. Under **Branch**, pick `main` and `/ (root)`, then **Save**.
+3. After a minute or two your copy is live at `https://<your-name>.github.io/deepwoken-wiki-speedrun/`.
+
+The game's "About and fork" link is near the top of `index.html`. Point it at your fork if you like.
 
 ## How it plays
 
